@@ -7,6 +7,9 @@
 #define CYAN    "\033[1;36m"
 #define YELLOW  "\033[1;33m"
 #define WHITE   "\033[1;37m"
+#define ROWS 6
+#define COLS 7
+#define NAME_LEN 30
 
 void clear_screen(void)
 {
