@@ -11,6 +11,18 @@
 #define COLS 7
 #define NAME_LEN 30
 
+typedef struct {
+    char cells[ROWS][COLS];   // ' ', 'X' or 'O'
+} Board;
+
+typedef struct {
+    char first[NAME_LEN];
+    char middle[NAME_LEN];
+    char last[NAME_LEN];
+    int  age;
+    int  score;               // score in the current match
+} Player;
+
 void clear_screen(void)
 {
     system("clear");
@@ -41,4 +53,3 @@ int main(void)
     printf("\n");
     return 0;
 }
-
