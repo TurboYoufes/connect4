@@ -27,8 +27,7 @@ void clear_screen(void)
 {
     system("clear");
 }
-
-void printMainMenu(void)
+void print_main_menu(void)
 {
     clear_screen();
     printf(YELLOW "==============================================\n");
@@ -44,12 +43,57 @@ void printMainMenu(void)
     printf(BLUE "[6]" RESET " Exit Game\n");
 
     printf(YELLOW "\nPlease select an option [1-6]: " RESET);
+    printf("\n");
     /*fflush(stdout); <-- command incase doesnt show up, not needed usually*/
 }
+int read_input_menu()
+{
+    int x;
+    scanf("%d", &x);
+    if(x < 1 || x > 6)
+        return -1;
+    return  x;
+}
+void input_parse(int input)
+{
+    switch(input)
+    {
+        case (1) : launch_pvp();     break;
+        case (2) : launch_pvc();     break;
+        case (3) : launch_load();     break;
+        case (4) : launch_leaderboard_and_history();     break;
+        case (5) : launch_rules();     break;
+        case (6) : launch_exit_game();     break;
+    }
+    return;
+}
+void launch_pvp()
+{
 
+}
+void launch_pvc()
+{
+
+}
+void launch_load()
+{
+
+}
+void launch_leaderboard_and_history()
+{
+
+}
+void launch_rules()
+{
+
+}
+void launch_exit_game()
+{
+
+}
 int main(void)
 {
-    printMainMenu();
-    printf("\n");
+    print_main_menu();
+    input_parse(read_input_menu());
     return 0;
 }
